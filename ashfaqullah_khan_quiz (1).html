@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اشفاق اللہ خاں — اردو کوئز</title>
+<style>
+  body{font-family:Arial,"Noto Nastaliq Urdu",sans-serif;background:#f4f4f4;margin:0;padding:20px;color:#222}
+  .container{max-width:800px;margin:auto;background:white;padding:25px;border-radius:16px;box-shadow:0 4px 18px #0002}
+  h1{text-align:center;margin-top:0}
+  .info{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
+  input{padding:12px;border:1px solid #bbb;border-radius:8px;font-size:16px}
+  .question{padding:15px;margin:15px 0;border:1px solid #ddd;border-radius:10px;background:#fafafa}
+  .question p{font-weight:bold;font-size:18px;margin-top:0}
+  label{display:block;padding:8px;cursor:pointer}
+  button{width:100%;padding:14px;border:0;border-radius:10px;background:#222;color:white;font-size:18px;cursor:pointer}
+  button:hover{opacity:.9}
+  #result{display:none;text-align:center;margin-top:20px;padding:18px;border-radius:10px;background:#eee;font-size:20px;font-weight:bold}
+  @media(max-width:600px){.info{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>اشفاق اللہ خاں — اردو کوئز</h1>
+
+<div class="info">
+<input id="name" placeholder="نام">
+<input id="class" value="8ویں B" placeholder="جماعت / سیکشن">
+<input id="roll" value="8211" placeholder="رول نمبر">
+</div>
+
+<form id="quiz"></form>
+<button type="button" onclick="checkQuiz()">نتیجہ دیکھیں</button>
+<div id="result"></div>
+</div>
+
+<script>
+const questions = [
+["اشفاق اللہ خاں کب پیدا ہوئے؟",["22 اکتوبر 1900ء","15 اگست 1901ء","26 جنوری 1902ء","14 نومبر 1899ء"],0],
+["اشفاق اللہ خاں کا تعلق کس شہر سے تھا؟",["لکھنؤ","شاہجہاں پور","دہلی","کانپور"],1],
+["اشفاق اللہ خاں کس تحریک سے وابستہ تھے؟",["تحریکِ آزادی","تحریکِ تعلیم","تحریکِ ادب","تحریکِ زبان"],0],
+["اشفاق اللہ خاں کے قریبی ساتھی کون تھے؟",["رام پرساد بسمل","بھگت سنگھ","مہاتما گاندھی","سبھاش چندر بوس"],0],
+["اشفاق اللہ خاں کس تنظیم کے رکن تھے؟",["ہندوستان ریپبلکن ایسوسی ایشن","انڈین نیشنل کانگریس","مسلم لیگ","آریہ سماج"],0],
+["اشفاق اللہ خاں کو کس واقعے کے سلسلے میں گرفتار کیا گیا؟",["چوری چورا واقعہ","کاکوری واقعہ","جلیانوالہ باغ","ڈانڈی مارچ"],1],
+["کاکوری واقعہ کس سال پیش آیا؟",["1920ء","1922ء","1925ء","1930ء"],2],
+["اشفاق اللہ خاں کو کب پھانسی دی گئی؟",["19 دسمبر 1927ء","9 اگست 1925ء","23 مارچ 1931ء","15 اگست 1947ء"],0],
+["اشفاق اللہ خاں کی شہادت کہاں ہوئی؟",["دہلی جیل","فیض آباد جیل","گورکھپور جیل","لکھنؤ جیل"],1],
+["اشفاق اللہ خاں کس خوبی کے لیے مشہور تھے؟",["بہادری","بزدلی","سستی","خود غرضی"],0],
+["اشفاق اللہ خاں نے آزادی کے لیے کیا قربان کیا؟",["اپنا وطن","اپنی جان","اپنی تعلیم","اپنی جائیداد"],1],
+["اشفاق اللہ خاں اور رام پرساد بسمل کی دوستی کس بات کی مثال تھی؟",["مذہبی اتحاد","لالچ","دشمنی","مقابلہ"],0],
+["اشفاق اللہ خاں کس ملک کو آزاد دیکھنا چاہتے تھے؟",["ہندوستان","انگلستان","افغانستان","ایران"],0],
+["اشفاق اللہ خاں کا شمار کن لوگوں میں ہوتا ہے؟",["آزادی کے مجاہدین","تاجروں","سائنس دانوں","بادشاہوں"],0],
+["اشفاق اللہ خاں کی زندگی ہمیں کیا سبق دیتی ہے؟",["وطن سے محبت اور قربانی","آرام پسندی","خود غرضی","خوفزدگی"],0]
+];
+
+const form=document.getElementById("quiz");
+questions.forEach((q,i)=>{
+  let div=document.createElement("div");
+  div.className="question";
+  div.innerHTML=`<p>${i+1}. ${q[0]}</p>`+
+    q[1].map((a,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${a}</label>`).join("");
+  form.appendChild(div);
+});
+
+function checkQuiz(){
+  let score=0;
+  questions.forEach((q,i)=>{
+    const selected=document.querySelector(`input[name="q${i}"]:checked`);
+    if(selected && Number(selected.value)===q[2]) score++;
+  });
+  const name=document.getElementById("name").value.trim() || "طالب علم";
+  const result=document.getElementById("result");
+  result.style.display="block";
+  result.innerHTML=`${name}، آپ کا اسکور <strong>${score} / 15</strong> ہے۔<br>شاباش! 🎉`;
+  window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"});
+}
+</script>
+</body>
+</html>
